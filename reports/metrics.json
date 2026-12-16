@@ -1,0 +1,493 @@
+{
+  "command": "python -m fraud_ml.cli train --config configs/default.yaml --seed 42",
+  "config_path": "configs/default.yaml",
+  "seed": 42,
+  "dataset": {
+    "data_id": 1597,
+    "source_page": "https://www.openml.org/d/1597",
+    "download_url": "https://openml.org/data/v1/download/1673544/creditcard.arff",
+    "target": "Class",
+    "time_column": "Time",
+    "feature_columns": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ],
+    "raw_rows": 284807,
+    "clean_rows": 275663,
+    "duplicate_rows_removed": 9144,
+    "full_row_duplicates_removed": 1081,
+    "duplicate_fraud_rows_removed": 19
+  },
+  "leakage_audit": {
+    "time_ranges": {
+      "train": [
+        0.0,
+        120294.0
+      ],
+      "val": [
+        120295.0,
+        144951.0
+      ],
+      "test": [
+        144952.0,
+        172792.0
+      ]
+    },
+    "raw_rows": 284807,
+    "duplicate_rows_removed": 9144,
+    "full_row_duplicates_removed": 1081,
+    "duplicate_fraud_rows_removed": 19,
+    "dedup_key": "feature_columns",
+    "clean_rows": 275663,
+    "feature_count": 29,
+    "split_rows": {
+      "train": 165398,
+      "val": 55134,
+      "test": 55131
+    },
+    "split_fraud_counts": {
+      "train": 342,
+      "val": 57,
+      "test": 74
+    },
+    "split_fraud_prevalence": {
+      "train": 0.0020677396340947293,
+      "val": 0.0010338448144520623,
+      "test": 0.0013422575320600025
+    },
+    "duplicate_feature_rows_after_split": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "max_abs_feature_target_correlation": 0.3172019470331777,
+    "top_feature_target_correlations": {
+      "V17": 0.3172019470331777,
+      "V14": 0.29754977975643976,
+      "V12": 0.25314979499997575,
+      "V10": 0.20810420388533205,
+      "V16": 0.18822150581931615
+    },
+    "checks": {
+      "target_not_in_features": true,
+      "no_missing_values": true,
+      "features_numeric": true,
+      "all_expected_columns_used": true,
+      "exact_duplicates_removed": true,
+      "no_feature_row_overlap_across_splits": true,
+      "chronological_split": true,
+      "no_target_derived_features": true,
+      "finite_correlations": true
+    },
+    "passed": true
+  },
+  "models": {
+    "dummy_prior": {
+      "params": {
+        "model_family": "dummy",
+        "strategy": "prior"
+      },
+      "val": {
+        "pr_auc": 0.0010338448144520623,
+        "roc_auc": 0.5,
+        "brier": 0.0010338449178497768,
+        "log_loss": 0.008458244582235284
+      },
+      "test": {
+        "pr_auc": 0.0013422575320600025,
+        "roc_auc": 0.5,
+        "brier": 0.0013409822010580035,
+        "log_loss": 0.010363997499463382
+      },
+      "train_seconds": 0.012365458998829126
+    },
+    "logistic_unweighted": {
+      "params": {
+        "model_family": "logistic_regression",
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": "none"
+      },
+      "val": {
+        "pr_auc": 0.6311961840322954,
+        "roc_auc": 0.9679405769721432,
+        "brier": 0.0005904686545145849,
+        "log_loss": 0.003108002498639471
+      },
+      "test": {
+        "pr_auc": 0.6890151139993606,
+        "roc_auc": 0.9719484818927215,
+        "brier": 0.0006801263592642189,
+        "log_loss": 0.0035964313472299126
+      },
+      "train_seconds": 0.08098599995719269
+    },
+    "logistic_balanced": {
+      "params": {
+        "model_family": "logistic_regression",
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": "balanced"
+      },
+      "val": {
+        "pr_auc": 0.7713816436701655,
+        "roc_auc": 0.9704678203306439,
+        "brier": 0.030121847426782932,
+        "log_loss": 0.12249057330773791
+      },
+      "test": {
+        "pr_auc": 0.7630290996656292,
+        "roc_auc": 0.9816481346849875,
+        "brier": 0.02442903184302532,
+        "log_loss": 0.10413662564473151
+      },
+      "train_seconds": 0.13661458302522078
+    },
+    "xgb_unweighted": {
+      "params": {
+        "model_family": "xgboost",
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 1.0,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 1.0
+      },
+      "val": {
+        "pr_auc": 0.7830403998243725,
+        "roc_auc": 0.9827061890068418,
+        "brier": 0.00032782966065469086,
+        "log_loss": 0.0022009776079811513
+      },
+      "test": {
+        "pr_auc": 0.796162081824587,
+        "roc_auc": 0.9755759264722702,
+        "brier": 0.00039962858485127046,
+        "log_loss": 0.0028337515426776192
+      },
+      "train_seconds": 1.139250665961299
+    },
+    "xgb_weighted": {
+      "params": {
+        "model_family": "xgboost",
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 1.0,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 482.6198830409357
+      },
+      "val": {
+        "pr_auc": 0.7680770194063105,
+        "roc_auc": 0.9771315373787702,
+        "brier": 0.0005109487593978363,
+        "log_loss": 0.0030221302433051734
+      },
+      "test": {
+        "pr_auc": 0.7908427307365926,
+        "roc_auc": 0.9712273619133782,
+        "brier": 0.0005900197648030362,
+        "log_loss": 0.003445461858099238
+      },
+      "train_seconds": 1.060152041958645
+    },
+    "mlp_unweighted": {
+      "params": {
+        "model_family": "torch_mlp",
+        "hidden_dims": [
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 2048,
+        "max_epochs": 12,
+        "patience": 3,
+        "pos_weight": "none"
+      },
+      "val": {
+        "pr_auc": 0.7608030415703795,
+        "roc_auc": 0.9316029329273945,
+        "brier": 0.00037420948057583154,
+        "log_loss": 0.0028335802416985176
+      },
+      "test": {
+        "pr_auc": 0.8109567935585954,
+        "roc_auc": 0.9618224896164123,
+        "brier": 0.0004443817437399579,
+        "log_loss": 0.0028742307514318896
+      },
+      "train_seconds": 1.8291828330256976,
+      "best_epoch": 12,
+      "epochs_run": 12
+    },
+    "mlp_weighted": {
+      "params": {
+        "model_family": "torch_mlp",
+        "hidden_dims": [
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 2048,
+        "max_epochs": 12,
+        "patience": 3,
+        "pos_weight": 482.6198830409357
+      },
+      "val": {
+        "pr_auc": 0.782468328781653,
+        "roc_auc": 0.9498335504137907,
+        "brier": 0.020071618265485945,
+        "log_loss": 0.09057738452922431
+      },
+      "test": {
+        "pr_auc": 0.7977540891484062,
+        "roc_auc": 0.9745185456448331,
+        "brier": 0.01658467446361453,
+        "log_loss": 0.07925591594761952
+      },
+      "train_seconds": 0.8190692079951987,
+      "best_epoch": 7,
+      "epochs_run": 10
+    }
+  },
+  "selected_base_model": "xgb_unweighted",
+  "calibration": {
+    "selected": "isotonic",
+    "methods": {
+      "none": {
+        "val": {
+          "pr_auc": 0.7830403998243725,
+          "roc_auc": 0.9827061890068418,
+          "brier": 0.00032782966065469086,
+          "log_loss": 0.0022009776079811513,
+          "ece": 0.00020620214788688387
+        },
+        "test": {
+          "pr_auc": 0.796162081824587,
+          "roc_auc": 0.9755759264722702,
+          "brier": 0.00039962858485127046,
+          "log_loss": 0.0028337515426776192,
+          "ece": 0.0003367366544562379
+        }
+      },
+      "sigmoid": {
+        "val": {
+          "pr_auc": 0.7830403998243725,
+          "roc_auc": 0.9827061890068418,
+          "brier": 0.00033079552590218356,
+          "log_loss": 0.002506474722025427,
+          "ece": 9.508123071644305e-05
+        },
+        "test": {
+          "pr_auc": 0.796162081824587,
+          "roc_auc": 0.9755759264722702,
+          "brier": 0.0004209683056897278,
+          "log_loss": 0.003064481769866195,
+          "ece": 0.00016165744071188238
+        }
+      },
+      "isotonic": {
+        "val": {
+          "pr_auc": 0.7792063499709674,
+          "roc_auc": 0.9874354532044292,
+          "brier": 0.0002992156725076032,
+          "log_loss": 0.001855309023853084,
+          "ece": 0.0
+        },
+        "test": {
+          "pr_auc": 0.7791663165269647,
+          "roc_auc": 0.9693909358802106,
+          "brier": 0.0003882309987495721,
+          "log_loss": 0.0031662639886196786,
+          "ece": 0.0001921051018467697
+        }
+      }
+    }
+  },
+  "threshold": {
+    "fp_cost": 10.0,
+    "fn_cost_mode": "amount",
+    "selection_validation": {
+      "threshold": 0.5,
+      "expected_cost": 4530.86,
+      "expected_alert_rate": 0.0007980556462436972,
+      "expected_false_positives": 3,
+      "expected_missed_fraud_cost": 4500.86
+    },
+    "test_classification": {
+      "threshold": 0.5,
+      "precision": 0.9122807017543859,
+      "recall": 0.7027027027027027,
+      "f1": 0.7938931297709924,
+      "alert_rate": 0.001033901071992164,
+      "tp": 52,
+      "fp": 5,
+      "fn": 22,
+      "tn": 55052
+    },
+    "test_cost": {
+      "threshold": 0.5,
+      "total_cost": 3730.1,
+      "cost_per_transaction": 0.06765884892347318,
+      "missed_fraud_cost": 3680.1,
+      "alert_cost": 50.0,
+      "false_negatives": 22,
+      "false_positives": 5,
+      "savings_vs_flag_none": 3997.57,
+      "savings_vs_flag_all": 44848178.699999996,
+      "flag_none_cost": 7727.67,
+      "flag_all_cost": 44851908.8
+    },
+    "comparisons": {
+      "selected_threshold": {
+        "cost": {
+          "threshold": 0.5,
+          "total_cost": 3730.1,
+          "cost_per_transaction": 0.06765884892347318,
+          "missed_fraud_cost": 3680.1,
+          "alert_cost": 50.0,
+          "false_negatives": 22,
+          "false_positives": 5,
+          "savings_vs_flag_none": 3997.57,
+          "savings_vs_flag_all": 44848178.699999996,
+          "flag_none_cost": 7727.67,
+          "flag_all_cost": 44851908.8
+        },
+        "classification": {
+          "threshold": 0.5,
+          "precision": 0.9122807017543859,
+          "recall": 0.7027027027027027,
+          "f1": 0.7938931297709924,
+          "alert_rate": 0.001033901071992164,
+          "tp": 52,
+          "fp": 5,
+          "fn": 22,
+          "tn": 55052
+        }
+      },
+      "threshold_0.5": {
+        "cost": {
+          "threshold": 0.5,
+          "total_cost": 3730.1,
+          "cost_per_transaction": 0.06765884892347318,
+          "missed_fraud_cost": 3680.1,
+          "alert_cost": 50.0,
+          "false_negatives": 22,
+          "false_positives": 5,
+          "savings_vs_flag_none": 3997.57,
+          "savings_vs_flag_all": 44848178.699999996,
+          "flag_none_cost": 7727.67,
+          "flag_all_cost": 44851908.8
+        },
+        "classification": {
+          "threshold": 0.5,
+          "precision": 0.9122807017543859,
+          "recall": 0.7027027027027027,
+          "f1": 0.7938931297709924,
+          "alert_rate": 0.001033901071992164,
+          "tp": 52,
+          "fp": 5,
+          "fn": 22,
+          "tn": 55052
+        }
+      },
+      "flag_none": {
+        "cost": {
+          "threshold": 1.0000000000000002,
+          "total_cost": 7727.67,
+          "cost_per_transaction": 0.14016923328073136,
+          "missed_fraud_cost": 7727.67,
+          "alert_cost": 0.0,
+          "false_negatives": 74,
+          "false_positives": 0,
+          "savings_vs_flag_none": 0.0,
+          "savings_vs_flag_all": 44844181.129999995,
+          "flag_none_cost": 7727.67,
+          "flag_all_cost": 44851908.8
+        },
+        "classification": {
+          "threshold": 1.0000000000000002,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "alert_rate": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 74,
+          "tn": 55057
+        }
+      },
+      "flag_all": {
+        "cost": {
+          "threshold": -1.0,
+          "total_cost": 550570.0,
+          "cost_per_transaction": 9.9865774246794,
+          "missed_fraud_cost": 0.0,
+          "alert_cost": 550570.0,
+          "false_negatives": 0,
+          "false_positives": 55057,
+          "savings_vs_flag_none": -542842.33,
+          "savings_vs_flag_all": 44301338.8,
+          "flag_none_cost": 7727.67,
+          "flag_all_cost": 44851908.8
+        },
+        "classification": {
+          "threshold": -1.0,
+          "precision": 0.0013422575320600025,
+          "recall": 1.0,
+          "f1": 0.0026809165836427858,
+          "alert_rate": 1.0,
+          "tp": 74,
+          "fp": 55057,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    }
+  },
+  "final_model": {
+    "name": "xgb_unweighted+isotonic",
+    "version": "1.0.0",
+    "path": "models/model.joblib",
+    "calibration_figure": "reports/figures/calibration_test.png"
+  },
+  "mlflow": {
+    "experiment_name": "fraud-detection",
+    "tracking_uri": "sqlite:///mlruns/mlflow.db"
+  }
+}
