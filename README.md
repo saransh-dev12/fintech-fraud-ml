@@ -159,3 +159,6 @@ few frauds in validation/test, validation reused for calibration and threshold s
 an assumed review cost of $10, no production hardening/drift monitoring, and GitHub
 Actions has not run remotely (local lint/tests and a local Docker build + container smoke
 test passed).
+
+## Design
+See [docs/DESIGN.md](docs/DESIGN.md) for the high-level design and [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) for the plan.
