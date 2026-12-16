@@ -8,7 +8,8 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir --default-timeout=300 --retries 5 \
+    --extra-index-url https://download.pytorch.org/whl/cpu .
 
 COPY configs ./configs
 # The model bundle is produced by `make train` before building the image.

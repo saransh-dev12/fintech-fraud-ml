@@ -148,9 +148,14 @@ make docker-build
 docker run -p 8000:8000 fintech-fraud-ml:latest
 ```
 
+The image installs CPU-only PyTorch wheels (via the PyTorch CPU index) to avoid CUDA
+dependencies; locally the build and container `/health` + `/score` smoke test were
+verified (see `docs/LIMITATIONS.md`).
+
 ## Limitations
 
 See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). Key points: single time-based split with
 few frauds in validation/test, validation reused for calibration and threshold selection,
-an assumed review cost of $10, no production hardening/drift monitoring, and the local
-Docker daemon was unavailable when this repo was built (Dockerfile is unverified locally).
+an assumed review cost of $10, no production hardening/drift monitoring, and GitHub
+Actions has not run remotely (local lint/tests and a local Docker build + container smoke
+test passed).

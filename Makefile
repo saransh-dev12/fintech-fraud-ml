@@ -9,7 +9,8 @@ SEED ?= 42
 setup:
 	$(PYTHON) -m venv $(VENV)
 	$(BIN)/python -m pip install --upgrade pip
-	$(BIN)/python -m pip install -e ".[dev]"
+	$(BIN)/python -m pip install --default-timeout=120 --retries 5 \
+		--extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev]"
 
 data:
 	$(BIN)/python -m fraud_ml.cli data --config $(CONFIG)

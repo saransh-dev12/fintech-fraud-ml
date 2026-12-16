@@ -5,13 +5,18 @@ It is updated alongside the code rather than hiding gaps.
 
 ## Environment and verification gaps
 
-- **Docker build not verified locally:** the Docker daemon was not running in the build
-  environment (`docker info` failed), so `docker build`/`docker run` were not executed.
-  The Dockerfile is provided (Python 3.11 slim, non-root user, healthcheck) and expects
-  `models/model.joblib` to be produced by `make train` before building.
+- **Docker build verified locally, with caveats:** `docker build -t fintech-fraud-ml:test .`
+  succeeded after `make train` (the Docker context must contain `models/model.joblib`,
+  which is gitignored). The container was smoke-tested (`GET /health`, `POST /score`).
+  The image installs the CPU-only Torch wheel via the PyTorch CPU index because default
+  Linux PyPI Torch pulled multi-GB CUDA wheels; the first build attempt also hit a
+  transient pip read timeout on a large wheel, so the Dockerfile uses longer pip timeouts
+  and retries.
 - **GitHub Actions CI not executed here:** no push or remote is allowed; the workflow
-  `.github/workflows/ci.yml` runs `pip install -e ".[dev]"`, `ruff check .` and `pytest`
-  with Python 3.11. The same commands were run locally and pass.
+  `.github/workflows/ci.yml` runs `pip install --extra-index-url
+  https://download.pytorch.org/whl/cpu -e ".[dev]"`, `ruff check .` and `pytest` with
+  Python 3.11. The same lint and test commands were run locally and pass; the Docker
+  install path using the same pins and CPU Torch index also succeeded locally.
 - **macOS arm64 OpenMP/PyTorch conflict:** importing PyTorch before XGBoost in the same
   process segfaulted in this environment, and multi-threaded Torch after XGBoost hung.
   Workaround in `src/fraud_ml/models.py`: import XGBoost before Torch and set
