@@ -1,0 +1,89 @@
+# Versioned experiment configuration. All commands accept --config and --seed.
+seed: 42
+
+data:
+  data_id: 1597
+  download_url: "https://openml.org/data/v1/download/1673544/creditcard.arff"
+  source_page: "https://www.openml.org/d/1597"
+  raw_path: "data/raw/creditcard.arff"
+  processed_path: "data/processed/creditcard.csv"
+  target: "Class"
+  time_column: "Time"
+  amount_column: "Amount"
+  feature_columns:
+    - V1
+    - V2
+    - V3
+    - V4
+    - V5
+    - V6
+    - V7
+    - V8
+    - V9
+    - V10
+    - V11
+    - V12
+    - V13
+    - V14
+    - V15
+    - V16
+    - V17
+    - V18
+    - V19
+    - V20
+    - V21
+    - V22
+    - V23
+    - V24
+    - V25
+    - V26
+    - V27
+    - V28
+    - Amount
+
+split:
+  # Chronological split on Time. Fractions of rows after exact-duplicate removal.
+  train_frac: 0.6
+  val_frac: 0.2
+  test_frac: 0.2
+
+cost:
+  # A false positive triggers a manual review costing $10.
+  fp_cost: 10.0
+  # A false negative costs the transaction Amount (chargeback loss).
+  fn_cost_mode: "amount"
+
+logistic:
+  C: 1.0
+  max_iter: 1000
+
+xgb:
+  n_estimators: 400
+  max_depth: 4
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 1.0
+  reg_lambda: 1.0
+  n_jobs: 4
+
+mlp:
+  hidden_dims: [64, 32]
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 2048
+  max_epochs: 12
+  patience: 3
+
+mlflow:
+  experiment_name: "fraud-detection"
+  tracking_uri: "sqlite:///mlruns/mlflow.db"
+
+artifacts:
+  model_path: "models/model.joblib"
+  metrics_path: "reports/metrics.json"
+  leakage_path: "reports/leakage_audit.json"
+  eda_path: "docs/EDA.md"
+  results_path: "docs/RESULTS.md"
+  figures_dir: "reports/figures"

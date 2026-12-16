@@ -1,0 +1,181 @@
+{
+  "raw_rows": 284807,
+  "raw_fraud": 492,
+  "raw_prevalence": 0.001727485630620034,
+  "clean_rows": 275663,
+  "clean_fraud": 473,
+  "clean_prevalence": 0.0017158632097887638,
+  "missing_values": 0,
+  "duplicate_info": {
+    "raw_rows": 284807,
+    "duplicate_rows_removed": 9144,
+    "full_row_duplicates_removed": 1081,
+    "duplicate_fraud_rows_removed": 19,
+    "dedup_key": "feature_columns",
+    "clean_rows": 275663
+  },
+  "imbalance_ratio": 581.7970401691332,
+  "time_min_seconds": 0.0,
+  "time_max_seconds": 172792.0,
+  "time_span_hours": 47.99777777777778,
+  "amount_by_class": {
+    "legit": {
+      "count": 275190,
+      "mean": 90.52115447508994,
+      "median": 23.75,
+      "max": 25691.16,
+      "mean_log1p": 3.201315291943041
+    },
+    "fraud": {
+      "count": 473,
+      "mean": 123.87186046511628,
+      "median": 9.82,
+      "max": 2125.87,
+      "mean_log1p": 2.8375490324196453
+    }
+  },
+  "feature_range": {
+    "min": -113.743306711146,
+    "max": 25691.16
+  },
+  "top_feature_correlations": {
+    "V17": -0.3172019470331777,
+    "V14": -0.29754977975643976,
+    "V12": -0.25314979499997575,
+    "V10": -0.20810420388533205,
+    "V16": -0.18822150581931615,
+    "V3": -0.18577174362070434,
+    "V7": -0.17329184536211556,
+    "V11": 0.15126045335714203,
+    "V4": 0.130313287650787,
+    "V18": -0.10644692553081186
+  },
+  "hourly_fraud_rate": {
+    "0": {
+      "transactions": 7538,
+      "frauds": 6,
+      "fraud_rate": 0.0007959671000265323
+    },
+    "1": {
+      "transactions": 4179,
+      "frauds": 10,
+      "fraud_rate": 0.0023929169657812875
+    },
+    "2": {
+      "transactions": 3276,
+      "frauds": 48,
+      "fraud_rate": 0.014652014652014652
+    },
+    "3": {
+      "transactions": 3405,
+      "frauds": 17,
+      "fraud_rate": 0.00499265785609398
+    },
+    "4": {
+      "transactions": 2140,
+      "frauds": 23,
+      "fraud_rate": 0.01074766355140187
+    },
+    "5": {
+      "transactions": 2840,
+      "frauds": 11,
+      "fraud_rate": 0.0038732394366197184
+    },
+    "6": {
+      "transactions": 3844,
+      "frauds": 9,
+      "fraud_rate": 0.0023413111342351716
+    },
+    "7": {
+      "transactions": 6940,
+      "frauds": 23,
+      "fraud_rate": 0.003314121037463977
+    },
+    "8": {
+      "transactions": 10119,
+      "frauds": 9,
+      "fraud_rate": 0.0008894159501927068
+    },
+    "9": {
+      "transactions": 15562,
+      "frauds": 16,
+      "fraud_rate": 0.0010281454825857858
+    },
+    "10": {
+      "transactions": 16305,
+      "frauds": 8,
+      "fraud_rate": 0.0004906470407850353
+    },
+    "11": {
+      "transactions": 16556,
+      "frauds": 53,
+      "fraud_rate": 0.003201256342111621
+    },
+    "12": {
+      "transactions": 15152,
+      "frauds": 17,
+      "fraud_rate": 0.0011219640971488912
+    },
+    "13": {
+      "transactions": 15028,
+      "frauds": 17,
+      "fraud_rate": 0.0011312217194570137
+    },
+    "14": {
+      "transactions": 16140,
+      "frauds": 23,
+      "fraud_rate": 0.0014250309789343248
+    },
+    "15": {
+      "transactions": 15930,
+      "frauds": 26,
+      "fraud_rate": 0.0016321406151914627
+    },
+    "16": {
+      "transactions": 15922,
+      "frauds": 22,
+      "fraud_rate": 0.0013817359628187414
+    },
+    "17": {
+      "transactions": 15518,
+      "frauds": 28,
+      "fraud_rate": 0.001804356231473128
+    },
+    "18": {
+      "transactions": 16388,
+      "frauds": 28,
+      "fraud_rate": 0.001708567244325116
+    },
+    "19": {
+      "transactions": 15013,
+      "frauds": 19,
+      "fraud_rate": 0.0012655698394724573
+    },
+    "20": {
+      "transactions": 16061,
+      "frauds": 18,
+      "fraud_rate": 0.0011207272274453646
+    },
+    "21": {
+      "transactions": 16891,
+      "frauds": 16,
+      "fraud_rate": 0.0009472500148007814
+    },
+    "22": {
+      "transactions": 14555,
+      "frauds": 9,
+      "fraud_rate": 0.0006183442116111301
+    },
+    "23": {
+      "transactions": 10361,
+      "frauds": 17,
+      "fraud_rate": 0.0016407682656114275
+    }
+  },
+  "figures": [
+    "reports/figures/class_distribution.png",
+    "reports/figures/amount_distribution.png",
+    "reports/figures/fraud_by_hour.png",
+    "reports/figures/top_feature_correlations.png"
+  ]
+}

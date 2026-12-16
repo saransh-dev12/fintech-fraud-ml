@@ -1,0 +1,63 @@
+{
+  "time_ranges": {
+    "train": [
+      0.0,
+      120294.0
+    ],
+    "val": [
+      120295.0,
+      144951.0
+    ],
+    "test": [
+      144952.0,
+      172792.0
+    ]
+  },
+  "raw_rows": 284807,
+  "duplicate_rows_removed": 9144,
+  "full_row_duplicates_removed": 1081,
+  "duplicate_fraud_rows_removed": 19,
+  "dedup_key": "feature_columns",
+  "clean_rows": 275663,
+  "feature_count": 29,
+  "split_rows": {
+    "train": 165398,
+    "val": 55134,
+    "test": 55131
+  },
+  "split_fraud_counts": {
+    "train": 342,
+    "val": 57,
+    "test": 74
+  },
+  "split_fraud_prevalence": {
+    "train": 0.0020677396340947293,
+    "val": 0.0010338448144520623,
+    "test": 0.0013422575320600025
+  },
+  "duplicate_feature_rows_after_split": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "max_abs_feature_target_correlation": 0.3172019470331777,
+  "top_feature_target_correlations": {
+    "V17": 0.3172019470331777,
+    "V14": 0.29754977975643976,
+    "V12": 0.25314979499997575,
+    "V10": 0.20810420388533205,
+    "V16": 0.18822150581931615
+  },
+  "checks": {
+    "target_not_in_features": true,
+    "no_missing_values": true,
+    "features_numeric": true,
+    "all_expected_columns_used": true,
+    "exact_duplicates_removed": true,
+    "no_feature_row_overlap_across_splits": true,
+    "chronological_split": true,
+    "no_target_derived_features": true,
+    "finite_correlations": true
+  },
+  "passed": true
+}
