@@ -19,7 +19,7 @@ fintech problems, prototyping ML models, project lifecycle from problem definiti
 ## Repo 2: filings-qa-rag (RAG over SEC filings with eval harness) - stack: Python, FastAPI, Postgres+pgvector, sentence-transformers, BM25, reranker, Docker
 - M1 EDGAR ingestion (polite UA via SEC_USER_AGENT env var), parsing, chunking
 - M2 pgvector + BM25 + hybrid retrieval + reranker
-- M3 hand-labelled eval set (>=100 Qs, `eval/`), metrics recall@k / faithfulness / latency / cost; ablations
+- M3 labelled eval set (>=100 Qs, `eval/`), metrics recall@k / faithfulness / latency / cost; ablations
 - M4 API + Docker + eval in CI + minimal UI
 
 ## Repo 3: fin-lora-extraction (LoRA fine-tune vs prompting baseline) - stack: Python, PyTorch, Hugging Face transformers/peft/datasets, MLflow
